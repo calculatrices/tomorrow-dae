@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find tomorrow's date, today's date, yesterday's date, week numbers and future dates. Quick, accurate date information with calendar view and timezone support.">
+    <meta name="keywords" content="tomorrow's date, today's date, yesterday date, week number, future dates, date calculator, calendar, date information">
+    <meta name="author" content="DateTools Pro">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Complete Date Information - Tomorrow, Today, Yesterday & Future Dates">
+    <meta property="og:description" content="Quickly find tomorrow's date, today's date, yesterday's date, week numbers and future dates with our easy-to-use tool.">
+    <meta property="og:type" content="website">
+    
+    <!-- Schema.org markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Complete Date Information Tool",
+      "url": "https://completedateinfo.example.com",
+      "description": "Find tomorrow's date, today's date, yesterday's date, week numbers and future dates instantly.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Date Tools Inc"
+      }
+    }
+    </script>
+    
+    <title>Complete Date Information - Tomorrow, Today, Yesterday & Future Dates</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+    
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --success-color: #4CAF50;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --text-color: #444;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .date-display {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .date-display h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .tomorrow-date, .today-date, .yesterday-date {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .tomorrow-date {
+            color: var(--primary-color);
+        }
+        
+        .today-date {
+            color: var(--secondary-color);
+        }
+        
+        .yesterday-date {
+            color: var(--accent-color);
+        }
+        
+        .current-time {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin: 1rem 0;
+        }
+        
+        .date-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .detail-card {
+            background: var(--light-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .detail-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .week-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        /* Future Dates Section */
+        .future-dates {
+            padding: 3rem 0;
+        }
+        
+        .future-dates h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .future-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .future-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .future-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .future-date {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 3rem 0;
+            background: white;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 3rem 0;
+        }
+        
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--light-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        /* About and Contact Styles */
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .about-content h2, .contact-content h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .about-content p, .contact-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+                width: 100%;
+            }
+            
+            header {
+                position: relative;
+            }
+            
+            .tomorrow-date, .today-date, .yesterday-date {
+                font-size: 2.2rem;
+            }
+            
+            .current-time {
+                font-size: 1.8rem;
+            }
+            
+            .date-details {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .detail-card {
+                width: 100%;
+            }
+            
+            .future-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 2rem 0;
+            }
+            
+            .date-display {
+                padding: 1.5rem;
+            }
+            
+            .tomorrow-date, .today-date, .yesterday-date {
+                font-size: 1.8rem;
+            }
+            
+            .current-time {
+                font-size: 1.5rem;
+            }
+            
+            .future-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📅</span>
+                    <span>Complete Date Info</span>
+                </div>
+                
+                <button class="mobile-menu-btn">☰</button>
+                
+                <nav class="mobile-menu">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Home Page -->
+            <div class="page active" id="home-page">
+                <!-- Tomorrow's Date Section -->
+                <div class="date-display">
+                    <h2>Tomorrow is:</h2>
+                    <div id="tomorrowDate" class="tomorrow-date">Calculating...</div>
+                    <p>Quick, accurate, and always up-to-date</p>
+                    
+                    <div class="date-details">
+                        <div class="detail-card">
+                            <h3>Day of Week</h3>
+                            <p id="tomorrowDayOfWeek">-</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Days from Today</h3>
+                            <p>1 day</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Month & Year</h3>
+                            <p id="tomorrowMonthYear">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Today's Date Section -->
+                <div class="date-display">
+                    <h2>Today is:</h2>
+                    <div id="todayDate" class="today-date">Calculating...</div>
+                    
+                    <div class="date-details">
+                        <div class="detail-card">
+                            <h3>Current Time</h3>
+                            <p id="currentTime" class="current-time">-</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Day of Week</h3>
+                            <p id="todayDayOfWeek">-</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Week Number</h3>
+                            <p id="weekNumber" class="week-number">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Yesterday's Date Section -->
+                <div class="date-display">
+                    <h2>Yesterday was:</h2>
+                    <div id="yesterdayDate" class="yesterday-date">Calculating...</div>
+                    
+                    <div class="date-details">
+                        <div class="detail-card">
+                            <h3>Day of Week</h3>
+                            <p id="yesterdayDayOfWeek">-</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Days from Today</h3>
+                            <p>1 day ago</p>
+                        </div>
+                        <div class="detail-card">
+                            <h3>Month & Year</h3>
+                            <p id="yesterdayMonthYear">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Future Dates Section -->
+                <section class="future-dates">
+                    <h2>Future Dates from Tomorrow</h2>
+                    <div class="future-grid" id="futureDatesGrid">
+                        <!-- Future dates will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+            
+            <!-- About Page -->
+            <div class="page" id="about-page">
+                <div class="about-content">
+                    <h2>About Complete Date Information</h2>
+                    <p>Welcome to Complete Date Information, your comprehensive resource for all date-related queries. Our mission is to provide an easy-to-use tool that helps you find tomorrow's date, today's date, yesterday's date, week numbers, and future dates with just a glance.</p>
+                    
+                    <p>Founded in 2023, our website was created to solve common date-related problems - quickly knowing what date tomorrow is, what yesterday was, and planning for future dates without having to manually calculate them. Whether you're planning events, scheduling appointments, tracking deadlines, or just curious, our tool provides instant answers.</p>
+                    
+                    <h3>Our Features</h3>
+                    <ul>
+                        <li>Instant calculation of tomorrow's date</li>
+                        <li>Today's date and current time display</li>
+                        <li>Yesterday's date information</li>
+                        <li>Week number calculation</li>
+                        <li>Future dates from 2 to 30 days from tomorrow</li>
+                        <li>Automatic timezone detection</li>
+                        <li>Mobile-responsive design</li>
+                        <li>100% free with no registration required</li>
+                    </ul>
+                    
+                    <h3>Why Choose Us?</h3>
+                    <p>Unlike other date tools, we offer comprehensive date information in one place. Our interface is clean and intuitive, providing all the information you need without distractions. We're committed to maintaining a fast, reliable service that works perfectly on all devices.</p>
+                </div>
+            </div>
+            
+            <!-- Contact Page -->
+            <div class="page" id="contact-page">
+                <div class="contact-content">
+                    <h2>Contact Us</h2>
+                    <p>We'd love to hear from you! Whether you have questions, suggestions, or feedback, please don't hesitate to get in touch.</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="5" placeholder="Enter your message"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </div>
+                    
+                    <h3>Other Ways to Reach Us</h3>
+                    <p>Email: contact@completedateinfo.example.com</p>
+                    <p>Follow us on social media for updates and tips:</p>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Use Our Date Tools?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Always Accurate</h3>
+                    <p>Our tool automatically calculates dates based on your current timezone.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Get date information instantly without any complicated steps.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, and mobile phones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>SEO Optimized</h3>
+                    <p>Our content is optimized to help you find what you're looking for quickly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does the date calculator work?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our calculator uses JavaScript to get your current date and time based on your device's settings, then calculates yesterday, today, tomorrow, and future dates automatically.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How is the week number calculated?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use the ISO week date system, where weeks start on Monday and the first week of the year is the one that contains the first Thursday.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Does it work in different timezones?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the tool automatically detects your timezone and calculates dates accordingly, ensuring accuracy no matter where you are in the world.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is this tool free to use?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our date calculator is completely free with no hidden costs or registration required.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I use this on my mobile device?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our website is fully responsive and works perfectly on all mobile devices, tablets, and desktop computers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; <span id="currentYear"></span> Complete Date Information. All rights reserved.</p>
+                <p>Your comprehensive date information resource.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Calculate and display dates and time
+        function updateDateTime() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+            
+            // Format the dates
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedTomorrow = tomorrow.toLocaleDateString('en-US', options);
+            const formattedToday = today.toLocaleDateString('en-US', options);
+            const formattedYesterday = yesterday.toLocaleDateString('en-US', options);
+            
+            // Update the DOM
+            document.getElementById('tomorrowDate').textContent = formattedTomorrow;
+            document.getElementById('todayDate').textContent = formattedToday;
+            document.getElementById('yesterdayDate').textContent = formattedYesterday;
+            
+            document.getElementById('tomorrowDayOfWeek').textContent = tomorrow.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('todayDayOfWeek').textContent = today.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('yesterdayDayOfWeek').textContent = yesterday.toLocaleDateString('en-US', { weekday: 'long' });
+            
+            document.getElementById('tomorrowMonthYear').textContent = tomorrow.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            document.getElementById('yesterdayMonthYear').textContent = yesterday.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            
+            // Update current time
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('currentTime').textContent = today.toLocaleTimeString('en-US', timeOptions);
+            
+            // Update week number
+            document.getElementById('weekNumber').textContent = getWeekNumber(today);
+            
+            // Update future dates
+            updateFutureDates(tomorrow);
+        }
+        
+        // Calculate ISO week number
+        function getWeekNumber(date) {
+            const target = new Date(date.valueOf());
+            const dayNr = (date.getDay() + 6) % 7;
+            target.setDate(target.getDate() - dayNr + 3);
+            const firstThursday = target.valueOf();
+            target.setMonth(0, 1);
+            if (target.getDay() !== 4) {
+                target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+            }
+            return 1 + Math.ceil((firstThursday - target) / 604800000);
+        }
+        
+        // Generate future dates from tomorrow
+        function updateFutureDates(tomorrow) {
+            const futureDatesGrid = document.getElementById('futureDatesGrid');
+            futureDatesGrid.innerHTML = '';
+            
+            for (let i = 2; i <= 30; i++) {
+                const futureDate = new Date(tomorrow);
+                futureDate.setDate(tomorrow.getDate() + i - 1);
+                
+                const futureCard = document.createElement('div');
+                futureCard.className = 'future-card';
+                
+                const daysText = i === 1 ? '1 Day' : `${i} Days`;
+                
+                futureCard.innerHTML = `
+                    <h3>${daysText} From Tomorrow</h3>
+                    <div class="future-date">${futureDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+                    <p>${futureDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                `;
+                
+                futureDatesGrid.appendChild(futureCard);
+            }
+        }
+        
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and pages
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Show corresponding page
+                const pageId = link.getAttribute('data-page') + '-page';
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+        
+        // Mobile menu functionality
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        });
+        
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+                
+                // Change the plus/minus icon
+                const icon = question.querySelector('span:last-child');
+                icon.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+        
+        // Contact form submission
+        document.querySelector('.submit-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            document.querySelector('.contact-form').reset();
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Initialize the page
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDateTime();
+            // Update time every second
+            setInterval(updateDateTime, 1000);
+        });
+    </script>
+</body>
+</html>
